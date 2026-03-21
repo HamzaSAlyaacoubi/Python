@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+</head>
+<body>
+    <h1>Register</h1>
+
+    {# Point action to URL name not literal path #}
+    <form action="{% url 'register' %}" method="post">
+        {% csrf_token %}
+
+        <p>Username</p>
+        <input type="text" name="username" id="username" required>
+
+        <p>Email</p>
+        <input type="email" name="email" id="email" required>
+
+        <p>Password</p>
+        <input type="password" name="password" id="password" required>
+
+        <p>Confirm Password</p>
+        <input type="password" name="password2" id="password2" required>
+
+        <p>
+            <input type="submit" value="SUBMIT">
+        </p>
+    </form>
+        <p>Already have an account? <a href="{% url 'login' %}">Login here</a>.</p>
+
+
+    {% if messages %}
+        <ul style="color:red;">
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
